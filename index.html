@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container light-theme" id="app">
+
+    <!-- Header -->
+    <header>
+      <h2 id="city">City, Country</h2>
+      <button id="themeToggle">🌙</button>
+    </header>
+
+    <!-- Current Weather -->
+    <section class="current-weather">
+      <h1 id="temp">--°C</h1>
+      <p id="condition">Loading...</p>
+      <p id="date">---</p>
+    </section>
+
+    <!-- Hourly Forecast -->
+    <section class="hourly" id="hourly">
+      <!-- JS Inserts hourly cards -->
+    </section>
+
+    <!-- Daily Forecast -->
+    <section class="daily" id="daily">
+      <!-- JS Inserts daily cards -->
+    </section>
+
+    <!-- Search -->
+   <div class="search-container">
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Enter city..." />
+    <button id="searchBtn">🔍</button>
+  </div>
+</div>
+
+
+<!-- Feature buttons below -->
+<div class="feature-buttons">
+  <button id="goldenHourBtn">🌅</button>
+  <button id="rainAlertBtn">🌧 </button>
+  <button id="userReportBtn">📸</button>
+  
+</div>
+
+
+  </div>
+<!-- User Report Modal -->
+<div id="userReportModal" class="modal">
+  <div class="modal-content">
+    <span class="closeBtn">&times;</span>
+    <h2>Submit Weather Report</h2>
+    <form id="reportForm">
+      <label for="reportText">Report:</label>
+      <textarea id="reportText" placeholder="Describe the current weather..." required></textarea>
+      
+      <label for="reportFile">Upload Photo (optional):</label>
+      <input type="file" id="reportFile" accept="image/*">
+      
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,521 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-image:url(r.jpg);
+  transition: background 0.5s;
+}
+
+.app-container {
+  width: 360px;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  transition: background 0.5s, color 0.5s;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h2 {
+  font-size: 20px;
+}
+
+header button {
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Current Weather */
+.current-weather {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.current-weather h1 {
+  font-size: 60px;
+  margin-bottom: 5px;
+}
+
+/* Hourly Forecast */
+.hourly {
+  display: flex;
+  overflow-x: auto;
+  padding: 10px 0;
+  gap: 10px;
+}
+
+.hour-card {
+  min-width: 70px;
+  background: rgba(214, 243, 173, 0.5);
+  padding: 10px;
+  border-radius: 12px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.hour-card img {
+  width: 40px;
+}
+
+/* Daily Forecast */
+.daily {
+  margin-top: 20px;
+}
+
+.day-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(222, 117, 117, 0.5);
+  padding: 10px 15px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.day-card img {
+  width: 30px;
+}
+
+/* Search */
+.search-box {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+}
+
+.search-box button {
+  padding: 10px 15px;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  background: #1976d2;
+  color: #ebdddd;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.search-box button:hover {
+  background: #1565c0;
+}
+
+/* Light Theme */
+.light-theme {
+  background: #9dbdce;
+  background-image: url(t.jpg);
+  color: #000;
+}
+
+/* Dark Theme */
+.dark-theme {
+  background: #1e1e2f;
+  color: #fff;
+}
+
+.dark-theme .hour-card,
+.dark-theme .day-card {
+  background: rgba(255,255,255,0.1);
+}
+
+body.dark {
+  background: #070b05;
+}
+/* 🌤 Extra Weather Details Container */
+#extra-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px;
+  background: rgba(187, 156, 156, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  font-size: 14px;
+  line-height: 1.4;
+  transition: background 0.3s ease-in-out;
+}
+
+/* 🖋 Individual Lines */
+#extra-details p {
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 🌞 Light Theme */
+.light-theme #extra-details {
+  background: rgba(247, 168, 168, 0.5);;
+}
+.light-theme #extra-details p {
+  background: rgba(208, 137, 137, 0.5);
+}
+
+/* 🌙 Dark Theme */
+.dark-theme #extra-details {
+  background: rgba(255, 255, 255, 0.08);
+}
+.dark-theme #extra-details p {
+  background: rgba(212, 132, 132, 0.06);
+}
+#searchBtn,
+#currentLocationBtn {
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin-left: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: background 0.3s ease-in-out;
+}
+
+#searchBtn:hover,
+#currentLocationBtn:hover {
+  background: #0056b3;
+}
+
+#currentLocationBtn {
+  font-size: 16px; /* slightly bigger icon */
+  padding: 6px 12px;
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+#search {
+  flex: 1;
+  padding: 6px 10px;
+  border-radius: 30%;
+  border-width: 5px;
+}
+
+#searchBtn, #currentLocationBtn {
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+#searchBtn:hover, #currentLocationBtn:hover {
+  background: #0056b3;
+}
+/* Container for search + buttons */
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 6px; /* spacing between input and buttons */
+  margin-bottom: 12px;
+}
+
+/* Search input */
+#search {
+  flex: 1; /* take available space */
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+/* Common button style */
+.search-container button {
+  background-color: #0077b6; /* primary blue */
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.search-container button:hover {
+  background-color: #005f87; /* darker blue */
+  transform: scale(1.05);
+}
+
+/* Specific style for Golden Hour button */
+#goldenHourBtn {
+  background-color: #f6a935; /* golden yellow */
+  color: #fff;
+}
+
+#goldenHourBtn:hover {
+  background-color: #e08e1c;
+  transform: scale(1.05);
+}
+
+/* Specific style for Rain Alert button */
+#rainAlertBtn {
+  background-color: #1e90ff; /* sky blue */
+  color: #fff;
+}
+
+#rainAlertBtn:hover {
+  background-color: #0b68c2;
+  transform: scale(1.05);
+}
+
+/* Optional: small shadow for 3D effect */
+.search-container button {
+  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+}
+
+/* Modal background */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  backdrop-filter: blur(6px);
+  background-color: rgba(0,0,0,0.5);
+}
+
+/* Modal content box */
+.modal-content {
+  background-color: #fff;
+  margin: 10% auto;
+  padding: 20px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 400px;
+  position: relative;
+}
+
+/* Close button */
+.closeBtn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Form styling */
+#reportForm textarea {
+  width: 100%;
+  height: 80px;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  resize: none;
+  margin-bottom: 10px;
+}
+
+#reportForm input[type="file"] {
+  margin-bottom: 10px;
+}
+
+#reportForm button {
+  background-color: #6a1b9a;
+  color: #fff;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#reportForm button:hover {
+  background-color: #4e148c;
+}
+#userReportBtn {
+  background-color: #6a1b9a; /* Purple for community/reporting */
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 1px;
+  
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+}
+
+#userReportBtn:hover {
+  background-color: #4e148c; /* Darker purple on hover */
+  transform: scale(1.05);    /* Slight zoom for interactivity */
+  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+#userReportBtn:active {
+  transform: scale(0.98);   /* Slight press effect */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+/* Base style for all feature buttons */
+#searchBtn,
+#userReportBtn,
+#goldenHourBtn,
+#rainAlertBtn {
+  border: none;
+  border-radius: 10px;
+  padding: 1px 30px;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #fff;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+  margin-right: 10px; /* spacing between buttons */
+}
+
+/* Individual colors / gradients */
+#searchBtn {
+  background: linear-gradient(45deg, #4caf50, #81c784); /* green gradient */
+}
+
+#goldenHourBtn {
+  background: linear-gradient(45deg, #fbc02d, #ffeb3b); /* yellow gradient */
+  color: #333;
+  padding-left: opx;
+}
+
+#rainAlertBtn {
+  background: linear-gradient(45deg, #2196f3, #64b5f6); /* blue gradient */
+  
+}
+
+/* Hover animation */
+#searchBtn:hover,
+#goldenHourBtn:hover,
+#rainAlertBtn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+/* Active click effect */
+#searchBtn:active,
+#goldenHourBtn:active,
+#rainAlertBtn:active {
+  transform: scale(0.98);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+/* Search input + button container */
+.search-container {
+  display: flex;
+  gap: 10px; /* Space between input and button */
+  margin-bottom: 15px;
+}
+
+/* Search input */
+#search {
+  flex: 1; /* Takes remaining width */
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+/* Search button */
+#searchBtn {
+  background: linear-gradient(90deg, #4caf50, #81c784);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+}
+
+#searchBtn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+#searchBtn:active {
+  transform: scale(0.98);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Feature buttons row */
+.feature-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.search-box {
+  position: relative;
+  width: 300px; /* Adjust as needed */
+  max-width: 100%;
+}
+
+#search {
+  width: 100%;
+  padding: 10px 40px 10px 12px; /* Extra padding on right for button */
+  border-radius: 25px;
+  border: 1px solid #f0bebe;
+  font-size: 16px;
+  outline: none;
+}
+
+#searchBtn {
+  position: absolute;
+  right: 1px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(45deg, #4caf50, #b6deb8);
+  border: none;
+  color: #fff;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  font-size: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
+
+#searchBtn:hover {
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+#searchBtn:active {
+  transform: translateY(-50%) scale(0.95);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
