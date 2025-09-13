@@ -1,4 +1,4 @@
-const apiKey = "667c7f043d564d5492785208251209";
+const apiKey = "c70b942e8e4e4393bf4133204251309";
 let currentCity = "Gaya";
 
 const canvas = document.createElement("canvas");
@@ -8,7 +8,7 @@ canvas.style.top = "0";
 canvas.style.left = "0";
 canvas.style.width = "100%";
 canvas.style.height = "100%";
-canvas.style.zIndex = "-1 "; // stays behind UI
+canvas.style.zIndex = "-1"; // stays behind UI
 document.body.appendChild(canvas);
 
 const ctx = canvas.getContext("2d");
@@ -35,7 +35,7 @@ function createParticles(isDay) {
       size: isDay ? 5 : Math.random() * 2 + 1,
       speedX: isDay ? (Math.random() * 1.5 + 0.3) : 0,
       speedY: isDay ? 0 : Math.random() * 0.6 + 0.2,
-      wingOffset: 0 // for bird wing animation
+      wingOffset: 0
     });
   }
 }
@@ -80,33 +80,34 @@ async function fetchCurrentWeather(city = currentCity) {
     document.getElementById("city").innerText = `${data.location.name}, ${data.location.country}`;
     document.getElementById("temp").innerText = `${data.current.temp_c.toFixed(1)}°C`;
     document.getElementById("condition").innerText = data.current.condition.text;
+
     // ✅ Extra Weather Details
-let extraBox = document.getElementById("extra-details");
-if (!extraBox) {
-  extraBox = document.createElement("div");
-  extraBox.id = "extra-details";
-  extraBox.style.marginTop = "10px";
-  extraBox.style.fontSize = "14px";
-  document.querySelector(".current-weather").appendChild(extraBox);
-}
+    let extraBox = document.getElementById("extra-details");
+    if (!extraBox) {
+      extraBox = document.createElement("div");
+      extraBox.id = "extra-details";
+      extraBox.style.marginTop = "10px";
+      extraBox.style.fontSize = "14px";
+      document.querySelector(".current-weather").appendChild(extraBox);
+    }
 
-// Get sunrise/sunset data (fetch forecast only if needed)
-const forecastRes = await fetch(
-  `https://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${encodeURIComponent(city)}&days=1`
-);
-const forecastData = await forecastRes.json();
-const astro = forecastData.forecast.forecastday[0].astro;
+    // Get sunrise/sunset data (fetch forecast only if needed)
+    const forecastRes = await fetch(
+      `https://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${encodeURIComponent(city)}&days=1`
+    );
+    const forecastData = await forecastRes.json();
+    const astro = forecastData.forecast.forecastday[0].astro;
 
-extraBox.innerHTML = `
-  <p>🌡️ Feels Like: ${data.current.feelslike_c.toFixed(1)}°C</p>
-  <p>💨 Wind: ${data.current.wind_kph} km/h ${data.current.wind_dir}</p>
-  <p>💧 Humidity: ${data.current.humidity}%</p>
-  <p>🔆 UV Index: ${data.current.uv}</p>
-  <p>🌡️ Pressure: ${data.current.pressure_mb} hPa</p>
-  <p>🌅 Sunrise: ${astro.sunrise}</p>
-  <p>🌇 Sunset: ${astro.sunset}</p>
-  <p>👁️ Visibility: ${data.current.vis_km} km</p>  
-`;
+    extraBox.innerHTML = `
+      <p>🌡️ Feels Like: ${data.current.feelslike_c.toFixed(1)}°C</p>
+      <p>💨 Wind: ${data.current.wind_kph} km/h ${data.current.wind_dir}</p>
+      <p>💧 Humidity: ${data.current.humidity}%</p>
+      <p>🔆 UV Index: ${data.current.uv}</p>
+      <p>🌡️ Pressure: ${data.current.pressure_mb} hPa</p>
+      <p>🌅 Sunrise: ${astro.sunrise}</p>
+      <p>🌇 Sunset: ${astro.sunset}</p>
+      <p>👁️ Visibility: ${data.current.vis_km} km</p>  
+    `;
 
     // AQI
     const aqi = data.current.air_quality["pm2_5"];
@@ -119,31 +120,31 @@ extraBox.innerHTML = `
       aqiBox.style.borderRadius = "10px";
       document.querySelector(".current-weather").appendChild(aqiBox);
     }
+
     let aqiCategory = getAQICategory(aqi);
     let aqiColor = getAQIColor(aqi);
-    // Clear old content & create new with color dot
-aqiBox.innerHTML = `
-  <span style="
-    display:inline-block;
-    width:16px;
-    height:15px;
-    border-radius:50%;
-    background:${aqiColor.bg};
-    margin-right:4px;
-    vertical-align:middle;
-  "></span>
-  AQI: ${aqi.toFixed(1)} (${aqiCategory})
-`;
+    aqiBox.innerHTML = `
+      <span style="
+        display:inline-block;
+        width:16px;
+        height:15px;
+        border-radius:50%;
+        background:${aqiColor.bg};
+        margin-right:4px;
+        vertical-align:middle;
+      "></span>
+      AQI: ${aqi.toFixed(1)} (${aqiCategory})
+    `;
 
-// Reset background and text colors (no box color)
-aqiBox.style.backgroundColor = "transparent";
-aqiBox.style.color = "inherit";
+    aqiBox.style.backgroundColor = "transparent";
+    aqiBox.style.color = "inherit";
 
     // 🎆 Update Animation Based on Day/Night
     isDayTime = data.current.is_day === 1;
     createParticles(isDayTime);
 
     updateTimeSmooth(data.location.localtime);
+
   } catch (err) {
     console.error("Current weather fetch failed:", err);
   }
@@ -174,8 +175,6 @@ async function fetchForecast(city = currentCity) {
       `https://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${encodeURIComponent(city)}&days=5&aqi=yes&alerts=yes`
     );
     const data = await res.json();
-
-    
 
     const hourlyBox = document.getElementById("hourly");
     hourlyBox.innerHTML = "";
@@ -235,6 +234,10 @@ document.getElementById("searchBtn").addEventListener("click", searchCity);
 document.getElementById("search").addEventListener("keypress", (e) => {
   if (e.key === "Enter") searchCity();
 });
+
+// Removed Sun Trajectory code completely ✅
+
+// Golden Hour Button
 document.getElementById("goldenHourBtn").addEventListener("click", async () => {
   const res = await fetch(
     `https://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${encodeURIComponent(currentCity)}&days=1`
@@ -242,10 +245,10 @@ document.getElementById("goldenHourBtn").addEventListener("click", async () => {
   const data = await res.json();
   const sunrise = data.forecast.forecastday[0].astro.sunrise;
   const sunset = data.forecast.forecastday[0].astro.sunset;
-  alert(`📸 Golden Hour:
-Best Time: 1 hour after ${sunrise} & 1 hour before ${sunset}`);
+  alert(`📸 Golden Hour:\nBest Time: 1 hour after ${sunrise} & 1 hour before ${sunset}`);
 });
 
+// Rain Alert Button
 document.getElementById("rainAlertBtn").addEventListener("click", async () => {
   try {
     const res = await fetch(
@@ -268,6 +271,7 @@ document.getElementById("rainAlertBtn").addEventListener("click", async () => {
   }
 });
 
+// Theme Toggle
 document.getElementById("themeToggle").addEventListener("click", () => {
   const app = document.getElementById("app");
   if (app.classList.contains("light-theme")) {
@@ -289,7 +293,8 @@ fetchForecast();
 drawParticles();
 setInterval(() => fetchCurrentWeather(currentCity), 30000);
 setInterval(() => fetchForecast(currentCity), 300000);
-// Array to hold active alerts
+
+// Alerts
 let weatherAlerts = [
   {
     id: "uvAlert",
@@ -300,13 +305,12 @@ let weatherAlerts = [
     id: "tempAlert",
     description: "Let me know if the temperature will drop below 15°C tomorrow morning",
     check: (current, forecast) => {
-      if (!forecast.forecastday[1]) return false; // ensure tomorrow data exists
-      return forecast.forecastday[1].hour[6].temp_c < 15; // 6 AM tomorrow
+      if (!forecast.forecastday[1]) return false;
+      return forecast.forecastday[1].hour[6].temp_c < 15;
     }
   }
 ];
 
-// Function to check alerts
 async function checkWeatherAlerts() {
   try {
     const resCurrent = await fetch(
@@ -321,7 +325,6 @@ async function checkWeatherAlerts() {
 
     weatherAlerts.forEach(alert => {
       if (alert.check(current.current, forecast)) {
-        // Trigger alert
         alertUser(alert.description);
       }
     });
@@ -330,10 +333,8 @@ async function checkWeatherAlerts() {
   }
 }
 
-// Simple alert function (can be replaced with push notifications)
 function alertUser(message) {
   console.log("⚠ Weather Alert:", message);
-  // Optional: browser notification
   if (Notification.permission === "granted") {
     new Notification("Weather Alert", { body: message });
   } else if (Notification.permission !== "denied") {
@@ -345,47 +346,32 @@ function alertUser(message) {
   }
 }
 
-// Check alerts every 30 minutes
 setInterval(checkWeatherAlerts, 30 * 60 * 1000);
-checkWeatherAlerts(); // initial check
-// Get modal and button
+checkWeatherAlerts();
+
+// Modal
 const modal = document.getElementById("userReportModal");
 const openBtn = document.getElementById("userReportBtn");
 const closeBtn = document.querySelector(".closeBtn");
 
-// Open modal
 openBtn.addEventListener("click", () => {
   modal.style.display = "block";
 });
-
-// Close modal
 closeBtn.addEventListener("click", () => {
   modal.style.display = "none";
 });
-
-// Close if user clicks outside the modal content
 window.addEventListener("click", (e) => {
   if (e.target === modal) {
     modal.style.display = "none";
   }
 });
-
-// Handle form submission
 document.getElementById("reportForm").addEventListener("submit", (e) => {
   e.preventDefault();
-  
   const text = document.getElementById("reportText").value;
   const file = document.getElementById("reportFile").files[0];
-  
-  // For now, just log the report
   console.log("User Report:", text);
   if (file) console.log("Uploaded file:", file.name);
-  
   alert("Report submitted successfully!");
-  
-  // Reset form
   document.getElementById("reportForm").reset();
   modal.style.display = "none";
 });
-
-
